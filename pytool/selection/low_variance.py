@@ -103,7 +103,6 @@ def compute_rmsf(aligned_positions: FloatArray) -> FloatArray:
     return np.sqrt(np.mean(squared_diffs, axis=0))
 
 
-
 def calc_low_variance(positions: FloatArray) -> tuple[list[float], list[BoolArray]]:
     """Calculate low-variance candidate masks by iterative RMSF pruning.
 
@@ -118,18 +117,14 @@ def calc_low_variance(positions: FloatArray) -> tuple[list[float], list[BoolArra
 
     candidate_mask = np.ones(positions.shape[1], dtype=bool)
     while candidate_mask.sum() > 0:
-        positions_sel = positions[
-            :, candidate_mask, :
-        ]
+        positions_sel = positions[:, candidate_mask, :]
         aligned_sel = align_positions(positions_sel)
         rmsf_sel = compute_rmsf(aligned_sel)
         avg_rmsf = np.mean(rmsf_sel)
 
         current_candidate_count = candidate_mask.sum()
 
-        logger.info(
-            f"Candidates: {current_candidate_count}, Average RMSF: {avg_rmsf:.3f} Å"
-        )
+        logger.info(f"Candidates: {current_candidate_count}, Average RMSF: {avg_rmsf:.3f} Å")
 
         candidate_mask_list.append(candidate_mask.copy())
         avg_rmsf_list.append(avg_rmsf)

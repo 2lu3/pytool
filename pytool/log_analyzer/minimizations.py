@@ -62,15 +62,11 @@ def analyze_minimizations(
         ax_all.plot(step, potential_energy, label=name)
 
         if use_moving_average:
-            moving_average_x = np.convolve(
-                step, np.ones(window_size) / window_size, mode="valid"
-            )
+            moving_average_x = np.convolve(step, np.ones(window_size) / window_size, mode="valid")
             moving_average_y = np.convolve(
                 potential_energy, np.ones(window_size) / window_size, mode="valid"
             )
-            ax_all.plot(
-                moving_average_x, moving_average_y, label=f"{name} (Moving average)"
-            )
+            ax_all.plot(moving_average_x, moving_average_y, label=f"{name} (Moving average)")
 
     ax_all.set_title("Full period")
     ax_all.set_xlabel("STEP")
@@ -99,9 +95,7 @@ def analyze_minimizations(
                 np.ones(window_size) / window_size,
                 mode="valid",
             )
-            ax_half.plot(
-                moving_average_x, moving_average_y, label=f"{name} (Moving average)"
-            )
+            ax_half.plot(moving_average_x, moving_average_y, label=f"{name} (Moving average)")
 
     ax_half.set_title("Second half")
     ax_half.set_xlabel("STEP")

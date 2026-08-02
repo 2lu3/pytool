@@ -16,9 +16,7 @@ def plot_box_sizes(
     """
     fig = plt.figure()
 
-    for i, (label, column_name) in enumerate(
-        [("X", "BOXX"), ("Y", "BOXY"), ("Z", "BOXZ")]
-    ):
+    for i, (label, column_name) in enumerate([("X", "BOXX"), ("Y", "BOXY"), ("Z", "BOXZ")]):
         ax = fig.add_subplot(3, 1, i + 1)
         ax.set_xlabel("Time (ps)")
         ax.set_ylabel("Box size (Å)")
@@ -55,11 +53,7 @@ def plot_pressure(
     ax.set_title("Pressure")
 
     for condition_name, df in zip(condition_names, df_list, strict=False):
-        time = (
-            df["TIME"]
-            if window_size is None
-            else _apply_window_size(df["TIME"], window_size)
-        )
+        time = df["TIME"] if window_size is None else _apply_window_size(df["TIME"], window_size)
         pressure = (
             df["PRESSURE"]
             if window_size is None
@@ -92,11 +86,7 @@ def plot_temperature(
     ax.set_title("Temperature")
 
     for condition_name, df in zip(condition_names, df_list, strict=False):
-        time = (
-            df["TIME"]
-            if window_size is None
-            else _apply_window_size(df["TIME"], window_size)
-        )
+        time = df["TIME"] if window_size is None else _apply_window_size(df["TIME"], window_size)
         temperature = (
             df["TEMPERATURE"]
             if window_size is None
@@ -129,11 +119,7 @@ def plot_potential_energy(
     ax.set_title("Potential Energy")
 
     for condition_name, df in zip(condition_names, df_list, strict=False):
-        time = (
-            df["TIME"]
-            if window_size is None
-            else _apply_window_size(df["TIME"], window_size)
-        )
+        time = df["TIME"] if window_size is None else _apply_window_size(df["TIME"], window_size)
         potential_energy = (
             df["POTENTIAL_ENE"]
             if window_size is None
@@ -171,11 +157,7 @@ def plot_total_energy(
             if window_size is None
             else _apply_window_size(df["TOTAL_ENE"], window_size)
         )
-        time = (
-            df["TIME"]
-            if window_size is None
-            else _apply_window_size(df["TIME"], window_size)
-        )
+        time = df["TIME"] if window_size is None else _apply_window_size(df["TIME"], window_size)
         ax.plot(time, total_energy, label=condition_name)
 
     ax.legend(loc="center left", bbox_to_anchor=(1, 0.5))
@@ -184,7 +166,4 @@ def plot_total_energy(
 
 
 def _apply_window_size(x: list[float], window_size: int) -> list[float]:
-    return [
-        sum(x[i : i + window_size]) / window_size
-        for i in range(len(x) - window_size)
-    ]
+    return [sum(x[i : i + window_size]) / window_size for i in range(len(x) - window_size)]

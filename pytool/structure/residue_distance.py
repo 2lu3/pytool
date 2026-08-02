@@ -9,9 +9,7 @@ from MDAnalysis.analysis import distances
 warnings.filterwarnings("ignore")
 
 
-def residue_distance(
-    topology: str, residue1: int, residue2: int, dcd: str | None = None
-) -> None:
+def residue_distance(topology: str, residue1: int, residue2: int, dcd: str | None = None) -> None:
     """Calculate CA-atom distances between two residues.
 
     Args:

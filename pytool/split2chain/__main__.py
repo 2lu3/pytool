@@ -28,8 +28,7 @@ def main() -> None:
     u = mda.Universe(args.input_structure)
 
     chains = [
-        u.select_atoms(f"protein and resid {res_ids}")
-        for res_ids in args.residue_ids.split(",")
+        u.select_atoms(f"protein and resid {res_ids}") for res_ids in args.residue_ids.split(",")
     ]
 
     for chain, chain_id in zip(chains, string.ascii_uppercase, strict=False):

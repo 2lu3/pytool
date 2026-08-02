@@ -1,4 +1,5 @@
 import MDAnalysis as mda
+
 from pytool.sequence import rename2charmm
 
 

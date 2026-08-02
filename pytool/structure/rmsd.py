@@ -70,6 +70,7 @@ def rmsd_to_command(toplogy1: str, toplogy2: str, select: str) -> None:
     """Run the rmsd command."""
     rmsd(mda.Universe(toplogy1), mda.Universe(toplogy2), select=select)
 
+
 @click.command()
 @click.argument("toplogy1", type=click.Path(exists=True))
 @click.argument("toplogy2", type=click.Path(exists=True))

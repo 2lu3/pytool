@@ -31,5 +31,3 @@ def copy_file_safe(
     dest_file = dest_dir / dest_filename
     shutil.copy(source_path, dest_file)
     logger.debug(f"Copy {source_file} to {dest_file}")
-
-

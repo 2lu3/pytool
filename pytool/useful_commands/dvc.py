@@ -35,6 +35,7 @@ def dvc_add(additional_globs: Sequence[str] | None = None) -> None:
         check=True,
     )
 
+
 @click.command()
 @click.option("--additional_globs", "-a", multiple=True, help="additional globs to add")
 def dvc_add_to_command(additional_globs: tuple[str, ...]) -> None:

@@ -18,8 +18,6 @@ def glob_log_files(log_path: str) -> list[str]:
     if path.is_file():
         return [log_path]
     if path.is_dir():
-        return natsort.natsorted(
-            str(log_file) for log_file in path.rglob("*.log*")
-        )
+        return natsort.natsorted(str(log_file) for log_file in path.rglob("*.log*"))
     msg = f"Invalid path: {log_path}"
     raise ValueError(msg)

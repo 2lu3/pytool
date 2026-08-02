@@ -36,9 +36,7 @@ def moving_average(pdb: str, dcd: str, window: int, out_dcd: str) -> None:
 
 def moving_average_to_command() -> None:
     """Run the dcd-moving-average command."""
-    parser = argparse.ArgumentParser(
-        description="Calculate a moving average of a DCD file"
-    )
+    parser = argparse.ArgumentParser(description="Calculate a moving average of a DCD file")
 
     parser.add_argument("pdb", help="PDB file")
     parser.add_argument("dcd", help="DCD file")
