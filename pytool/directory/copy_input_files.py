@@ -142,4 +142,3 @@ def _create_directory(
         directory_path.mkdir(parents=True, exist_ok=True)
         (directory_path / ".gitkeep").touch()
         logger.debug(f"Create {directory} directory")
-

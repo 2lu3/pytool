@@ -7,21 +7,18 @@ from MDAnalysis.analysis.dssp import DSSP, translate
 
 warnings.filterwarnings("ignore")
 
+
 def _persistent_ss(u: mda.Universe, threshold: float) -> str:
     dssp = DSSP(u)
     long_run = dssp.run()
-    persistent_residues = translate(
-        long_run.results.dssp_ndarray.mean(axis=0) > threshold
-    )
+    persistent_residues = translate(long_run.results.dssp_ndarray.mean(axis=0) > threshold)
     return "".join(persistent_residues)
-
 
 
 def _ss(u: mda.Universe) -> str:
     dssp = DSSP(u)
     long_run = dssp.run()
     return long_run.results.dssp[0]
-
 
 
 def _merge_ss(ss_list: list[str], method: str) -> str:

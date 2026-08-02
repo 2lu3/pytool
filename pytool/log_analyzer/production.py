@@ -74,14 +74,11 @@ def analyze_production(
         plt.show()
 
 
-
 @click.command()
 @click.argument("log_path", type=click.Path(exists=True))
 @click.option("--filename", type=str, default="pr", help="filename of the plot")
 @click.option("--title", type=str, default="Production", help="title of the plot")
-@click.option(
-    "--window-size", type=int, default=10, help="window size for moving average"
-)
+@click.option("--window-size", type=int, default=10, help="window size for moving average")
 @click.option("--popup", is_flag=True, help="show plots in popup window")
 def command(
     log_path: str,

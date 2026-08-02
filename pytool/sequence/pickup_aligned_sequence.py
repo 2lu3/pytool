@@ -90,9 +90,7 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    ref_seq_str, target_seq_str = load_fasta(
-        args.input, args.ref_index, args.target_index
-    )
+    ref_seq_str, target_seq_str = load_fasta(args.input, args.ref_index, args.target_index)
 
     ref_sequence = Sequence(ref_seq_str, args.ref_offset)
     target_sequence = Sequence(target_seq_str, args.target_offset)
@@ -102,9 +100,7 @@ def main() -> None:
     result: dict[str, str] = {}
     for i in range(len(ref_sequence.amino_acids)):
         if ref_sequence.amino_acids[i].id in ref_searching_residue_ids:
-            result[
-                str(ref_sequence.amino_acids[i].id)
-            ] = (
+            result[str(ref_sequence.amino_acids[i].id)] = (
                 f"{ref_sequence.amino_acids[i].id} "
                 f"{ref_sequence.amino_acids[i].name} "
                 f"{target_sequence.amino_acids[i].id} "

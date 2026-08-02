@@ -42,12 +42,7 @@ class Step:
     @property
     def src_dir(self) -> Path:
         """Return the source directory for this step."""
-        return (
-            self._project_root
-            / "src"
-            / self._package_name
-            / f"{self.idx:02d}_{self.name}"
-        )
+        return self._project_root / "src" / self._package_name / f"{self.idx:02d}_{self.name}"
 
     @property
     def data_dir(self) -> Path:
@@ -179,9 +174,7 @@ class StepManager:
 
         with (current_step.data_dir / ".gitignore").open("w") as f:
             f.write("*\n")
-            f.writelines(
-                f"!{non_ignore_file}\n" for non_ignore_file in non_ignore_files
-            )
+            f.writelines(f"!{non_ignore_file}\n" for non_ignore_file in non_ignore_files)
         with (current_step.data_dir / ".gitkeep").open("w") as f:
             f.write("")
 
@@ -195,9 +188,7 @@ class StepManager:
 
     def prepare_next_in(self, copy_files: list[tuple[str, str, list[str]]]) -> None:
         """Prepare current step output files as next step input files."""
-        with alive_bar(
-            len(self._condition_ids) * len(copy_files), title="Copying files"
-        ) as bar:
+        with alive_bar(len(self._condition_ids) * len(copy_files), title="Copying files") as bar:
             for src_dir, suffix, extensions in copy_files:
                 for condition_id in self._condition_ids:
                     for extension in extensions:
@@ -209,15 +200,11 @@ class StepManager:
                             )
                         else:
                             src_file = (
-                                self.cur_step.data_dir
-                                / src_dir
-                                / f"{condition_id}.{extension}"
+                                self.cur_step.data_dir / src_dir / f"{condition_id}.{extension}"
                             )
                         shutil.copyfile(
                             src_file,
-                            self.cur_step.data_dir
-                            / "next_in"
-                            / f"{condition_id}.{extension}",
+                            self.cur_step.data_dir / "next_in" / f"{condition_id}.{extension}",
                         )
                     bar()
 

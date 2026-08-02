@@ -1,4 +1,3 @@
-
 """Calculate molecular structure box sizes."""
 
 import click

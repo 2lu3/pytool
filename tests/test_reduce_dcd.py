@@ -1,5 +1,4 @@
-
-#def test_reduce_dcd():
+# def test_reduce_dcd():
 #    input_path = "tests/data/trajectory.dcd"
 #    stride = 1
 #

@@ -12,5 +12,3 @@ def test_png_existance():
     else:
         msg = "File not found"
         raise FileNotFoundError(msg)
-
-

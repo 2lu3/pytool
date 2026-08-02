@@ -103,8 +103,6 @@ def sample_trajectory(
 @click.option("--output", "-o", default="structure", help="file name of output file")
 @click.option("--output_num", "-n", default=3, help="number of output file")
 @click.option("--average_num", "-a", default=10, help="number of average frame")
-def command(
-    pdb_path: str, dcd_path: str, output: str, output_num: int, average_num: int
-) -> None:
+def command(pdb_path: str, dcd_path: str, output: str, output_num: int, average_num: int) -> None:
     """Run the sample-trajectory command."""
     sample_trajectory(dcd_path, pdb_path, output, output_num, average_num)

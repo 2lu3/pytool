@@ -1,4 +1,3 @@
-
 """Plot selected columns from text data as 2D lines."""
 
 from collections.abc import Sequence
@@ -51,6 +50,7 @@ def plot_2d(  # noqa: PLR0913, PLR0917 - plotting API maps directly to CLI input
             plt.savefig(save_path)
         else:
             plt.show()
+
 
 @click.command()
 @click.argument("filename")

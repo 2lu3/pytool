@@ -36,6 +36,7 @@ def analyze_box_sizes(  # noqa: C901, PLR0912
     Returns:
         Box size comparison figure.
     """
+
     @dataclass
     class Data:
         """Box size data grouped by project and log file."""
@@ -76,9 +77,7 @@ def analyze_box_sizes(  # noqa: C901, PLR0912
 
     data_list = sorted(data_list, key=lambda x: x.project_name)
 
-    file_names = {
-        file_name for data in data_list for file_name in data.time
-    }
+    file_names = {file_name for data in data_list for file_name in data.time}
     file_names = natsorted(file_names)
 
     fig = plt.figure(figsize=figsize, constrained_layout=True)

@@ -110,4 +110,3 @@ def command() -> None:
 
     for name, fig in figs:
         fig.savefig(f"{args.out_name}_{name}.png")
-

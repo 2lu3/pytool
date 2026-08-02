@@ -15,13 +15,14 @@ from .reader import read_log
 
 linestyles = ["-", "--", "-.", ":"]
 
+
 @dataclass
 class Data:
-   """Log data grouped by project and file."""
+    """Log data grouped by project and file."""
 
-   project_name: str
-   time: dict[str, list[int]] = field(default_factory=dict)
-   value: dict[str, list[float]] = field(default_factory=dict)
+    project_name: str
+    time: dict[str, list[int]] = field(default_factory=dict)
+    value: dict[str, list[float]] = field(default_factory=dict)
 
 
 def read_column(project_dir: str, column_name: str) -> Data:
@@ -51,6 +52,7 @@ def read_column(project_dir: str, column_name: str) -> Data:
         data.value[log_name] = value
     return data
 
+
 def read_projects_log(project_dirs: list[str], column_name: str) -> list[Data]:
     """Read a selected column from multiple projects.
 
@@ -61,20 +63,19 @@ def read_projects_log(project_dirs: list[str], column_name: str) -> list[Data]:
     Returns:
         Naturally sorted project data.
     """
-    data_list: list[Data] = [
-        read_column(project_dir, column_name) for project_dir in project_dirs
-    ]
+    data_list: list[Data] = [read_column(project_dir, column_name) for project_dir in project_dirs]
     return natsorted(data_list, key=lambda x: x.project_name)
 
+
 def fig_by_column(  # noqa: PLR0913
-        project_dirs: list[str],
-        column_name: str,
-        display_name: str,
-        *,
-        use_moving_average: bool,
-        window_size: int,
-        figsize: tuple[int, int],
-        )-> Figure:
+    project_dirs: list[str],
+    column_name: str,
+    display_name: str,
+    *,
+    use_moving_average: bool,
+    window_size: int,
+    figsize: tuple[int, int],
+) -> Figure:
     """Create a figure comparing one log column across projects.
 
     Args:
@@ -90,10 +91,7 @@ def fig_by_column(  # noqa: PLR0913
     """
     data_list = read_projects_log(project_dirs, column_name)
 
-
-    file_names = {
-        file_name for data in data_list for file_name in data.time
-    }
+    file_names = {file_name for data in data_list for file_name in data.time}
     file_names = natsorted(file_names)
 
     fig = plt.figure(figsize=figsize, constrained_layout=True)
@@ -147,4 +145,3 @@ def fig_by_column(  # noqa: PLR0913
 
     fig.suptitle(display_name)
     return fig
-
