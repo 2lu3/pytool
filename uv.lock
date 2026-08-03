@@ -1446,7 +1446,7 @@ wheels = [
 
 [[package]]
 name = "pytool"
-version = "0.1.222"
+version = "0.1.223"
 source = { editable = "." }
 dependencies = [
     { name = "alive-progress" },
