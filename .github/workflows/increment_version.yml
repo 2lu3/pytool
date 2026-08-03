@@ -9,6 +9,8 @@ on:
 jobs:
   increment_version:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
@@ -22,7 +24,6 @@ jobs:
 
     - name: Commit and push
       run: |
-        git remote set-url origin https://github-actions:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         git add pyproject.toml uv.lock
